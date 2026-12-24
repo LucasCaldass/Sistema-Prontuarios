@@ -489,7 +489,7 @@ function handleMedications<T>(
 ): T {
   requireAnyRole(user, "admin", "medico", "farmaceutico");
   if (segments[1] === "movimentacoes" && method === "GET") {
-    requireAnyRole(user, "admin", "farmaceutico");
+    requireAnyRole(user, "admin", "medico", "farmaceutico");
     let items = [...db.stockMovements];
     items = filterByParam(items, url, "id_medicamento");
     items = filterByParam(items, url, "tipo");
